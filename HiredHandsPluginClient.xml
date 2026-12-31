@@ -1,0 +1,20 @@
+<PluginData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
+  <Id>537D6FD8-3775-4141-8917-8BBB1C005127</Id>
+  <RepoId>Denney-tech/SE-HiredHands</RepoId>
+  <FriendlyName>Hired Hands</FriendlyName>
+  <Author>Denney-tech</Author>
+  <Tooltip>Crew actions for the Hired Hands mod: hired NPC crew who repair, heal, supply, mine, cook, farm, trade and follow you.</Tooltip>
+  <Description>The bot behaviours behind the Hired Hands mod. Its crew members walk to their work and do it the way a player would:
+        engineers weld with hand welders and fetch parts, medics treat the hurt, quartermasters carry ammo and supplies,
+        miners dig with hand drills, chefs cook, farmers tend plots and brokers trade at stations. Every crew member eats,
+        breathes and sleeps like a player, keeps a routine and follows its squad leader.
+
+        Needed on the server: the dedicated server (Magnetar), or the player hosting a single-player or listen-server game
+        (Pulsar). Clients joining a server do not need it. Without it, the mod offers only its Security and Pilot roles.</Description>
+  <SourceDirectories>
+    <Directory>Plugin/ClientPlugin</Directory>
+    <Directory>Plugin/Shared</Directory>
+    <Directory>Data/Scripts/HiredHands/Core</Directory>
+  </SourceDirectories>
+  <Commit>277c0b98047ef941aa6c2ba5a57a713053ceb19c</Commit>
+</PluginData>
