@@ -1,0 +1,6 @@
+# The plugins each list holds: "repository" = "its Pulsar descriptor". A section is a branch of this repository, one per game.
+# For Space Engineers 2, add a section [se2].
+
+[se1]
+"Denney-tech/SE-Character-Creator" = "CharacterCreator.xml"
+"Denney-tech/SE-HiredHands" = "Plugin/HiredHandsPluginClient.xml"

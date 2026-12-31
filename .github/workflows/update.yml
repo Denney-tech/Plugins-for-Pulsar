@@ -1,0 +1,43 @@
+name: Update the lists
+on:
+  schedule:
+    - cron: "41 */2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [plugins.toml, update.py, .github/workflows/update.yml]
+permissions:
+  contents: write
+  actions: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 update.py "$RUNNER_TEMP/lists"
+      - name: Publish what changed, each list on the branch of its game
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for list in "$RUNNER_TEMP"/lists/*/; do
+            game=$(basename "$list")
+            tree="$RUNNER_TEMP/$game"
+            if git ls-remote --exit-code --heads origin "$game" >/dev/null; then
+              git fetch -q --depth 1 origin "$game"
+              git worktree add -q --detach "$tree" FETCH_HEAD
+            else
+              git worktree add -q --orphan -b "$game" "$tree"
+            fi
+            find "$tree" -maxdepth 1 -name '*.xml' -delete
+            cp "$list"*.xml "$tree"
+            git -C "$tree" add -A
+            git -C "$tree" diff --cached --quiet && continue
+            git -C "$tree" commit -qm "Update the list"
+            git -C "$tree" push -q origin "HEAD:refs/heads/$game"
+          done
+      - name: Keep the schedule on # GitHub stops schedules of public repositories after 60 quiet days
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
